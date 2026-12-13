@@ -1,10 +1,9 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.spedisjon.async.AppKt"
-    imageName = "${rootProject.name}-async"
 }
 
 dependencies {
@@ -14,7 +13,7 @@ dependencies {
     implementation(libs.postgresql)
     implementation(libs.kotliquery)
     implementation(libs.jackson.module.kotlin)
-    implementation(libs.sykepengerLibs.logging)
+    implementation(libs.sp.libs.logging)
 
     api(libs.tbd.libs.azure.token.client.default)
     api(libs.tbd.libs.retry)

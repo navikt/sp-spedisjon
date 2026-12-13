@@ -1,8 +1,8 @@
-rootProject.name = "spedisjon"
+rootProject.name = "sp-spedisjon-parent"
 include(
-    "spedisjon-opprydding-dev",
-    "spedisjon-async",
-    "spedisjon-selve"
+    "async",
+    "opprydding-dev",
+    "sp-spedisjon"
 )
 
 // Sett opp repositories basert på om vi kjører i CI eller ikke

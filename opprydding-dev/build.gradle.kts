@@ -1,15 +1,14 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.opprydding.AppKt"
-    imageName = "${rootProject.name}-opprydding-dev"
 }
 
 dependencies {
     api(libs.rapids.and.rivers)
-    implementation(libs.sykepengerLibs.logging)
+    implementation(libs.sp.libs.logging)
     implementation(libs.cloud.sql.postgres.socket.factory)
     implementation(libs.postgresql)
     implementation(libs.kotliquery)

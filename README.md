@@ -1,5 +1,5 @@
 # Spedisjon
-![Bygg og deploy](https://github.com/navikt/helse-spedisjon/actions/workflows/main-spedisjon-selve.yml/badge.svg)
+[![Actions Status](https://github.com/navikt/sp-spedisjon/actions/workflows/main-sp-spedisjon.yml/badge.svg)](https://github.com/navikt/sp-spedisjon/actions)
 
 Tar imot sykepengesøknader fra Team Flex og inntektsmeldinger fra Team Helsearbeidsgiver, lagrer dem og sender dem videre på rapiden, slik at Spleis kan behandle dem.
 
@@ -7,9 +7,11 @@ Tar imot sykepengesøknader fra Team Flex og inntektsmeldinger fra Team Helsearb
 
 | App | Modul | Hva den gjør |
 |---|---|---|
-| spedisjon-async | [spedisjon-async](spedisjon-async) | Leser søknader og inntektsmeldinger, beriker søknadene og sender dem videre på rapiden |
-| spedisjon | [spedisjon-selve](spedisjon-selve) | Lagrer dokumentene og gir andre apper tilgang til dem over HTTP |
-| spedisjon-opprydding-dev | [spedisjon-opprydding-dev](spedisjon-opprydding-dev) | Sletter dokumentene til testpersoner i dev |
+| spedisjon-async | [async](async) | Leser søknader og inntektsmeldinger, beriker søknadene og sender dem videre på rapiden |
+| spedisjon | [sp-spedisjon](sp-spedisjon) | Lagrer dokumentene og gir andre apper tilgang til dem over HTTP |
+| spedisjon-opprydding-dev | [opprydding-dev](opprydding-dev) | Sletter dokumentene til testpersoner i dev |
+
+Imagene heter `sp-spedisjon`, `sp-spedisjon-async` og `sp-spedisjon-opprydding-dev` etter repoet. Nais-applikasjonene heter av historiske grunner `spedisjon`, `spedisjon-async` og `spedisjon-opprydding-dev`, og ikke `sp-spedisjon`, `sp-spedisjon-async` og `sp-spedisjon-opprydding-dev`.
 
 ## Hva appene gjør
 

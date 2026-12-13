@@ -1,10 +1,9 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.spedisjon.api.AppKt"
-    imageName = "${rootProject.name}-selve"
 }
 
 dependencies {
@@ -15,13 +14,13 @@ dependencies {
     api(libs.ktor.server.auth.jwt)
 
     api(libs.flyway.database.postgresql)
-    implementation(libs.sykepengerLibs.logging)
+    implementation(libs.sp.libs.logging)
     implementation(libs.hikaricp)
     implementation(libs.postgresql)
     implementation(libs.kotliquery)
     implementation(libs.jackson.module.kotlin)
 
-    testImplementation(testFixtures(libs.sykepengerLibs.postgres))
+    testImplementation(testFixtures(libs.sp.libs.postgres))
     testImplementation(libs.tbd.libs.naisful.test.app)
     testImplementation(libs.mockk)
 }
