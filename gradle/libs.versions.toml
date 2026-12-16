@@ -12,7 +12,7 @@ kotliquery = "com.github.seratch:kotliquery:1.9.1"
 ktor-server-auth = { module = "io.ktor:ktor-server-auth" }
 ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt" }
 postgresql = "org.postgresql:postgresql:42.7.15"
-rapids-and-rivers = "com.github.navikt:rapids-and-rivers:2026111908531795074794"
+rapids-and-rivers = "com.github.navikt:rapids-and-rivers:2026120808331796715208"
 sp-libs-logging = { module = "no.nav.sykepenger.libs:sp-libs-logging", version.ref = "sp-libs" }
 sp-libs-postgres = { module = "no.nav.sykepenger.libs:sp-libs-postgres", version.ref = "sp-libs" }
 tbd-libs-azure-token-client-default = { module = "com.github.navikt.tbd-libs:azure-token-client-default", version.ref = "tbd-libs" }
