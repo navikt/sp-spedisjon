@@ -19,6 +19,7 @@ on:
       - '.nais/spedisjon-async.*.yaml'
       - '.nais/sendt-soknad-alert.yaml'
       - '.nais/inntektsmelding-alert.yaml'
+      - '.nais/lavtrafikkdag-rule.yaml'
       # Spesielt for denne tjenesten ellers
       - '!.github/workflows/standard-pr.yml'
       - '!.github/workflows/main-sp-spedisjon.yml'
@@ -79,7 +80,7 @@ jobs:
       manifest: .nais/spedisjon-async.yaml
       environment: prod-gcp
       image: ${{ needs.bygg-image.outputs.image_ref }}
-      extra_manifests: .nais/sendt-soknad-alert.yaml,.nais/inntektsmelding-alert.yaml
+      extra_manifests: .nais/sendt-soknad-alert.yaml,.nais/inntektsmelding-alert.yaml,.nais/lavtrafikkdag-rule.yaml
     permissions:
       contents: read
       id-token: write # for nais login

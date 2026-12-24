@@ -1,0 +1,22 @@
+apiVersion: "monitoring.coreos.com/v1"
+kind: PrometheusRule
+metadata:
+  labels:
+    team: tbd
+  name: lavtrafikkdag-rule
+  namespace: tbd
+spec:
+  groups:
+    - name: lavtrafikkdag
+      rules:
+        # Finnes (med verdi 1) på dager med lite trafikk: 24.12-31.12, 1.1, 1.5 og 17.5.
+        # Alerts i tbd bruker den til lengre tidsvindu og lavere terskel på slike dager,
+        # også alerten i spennende. Påske, Kristi himmelfartsdag og pinse flytter seg og er ikke med.
+        # Datoene er i UTC, men alertene sjekker bare dagtid, så dagskiftet ved midnatt spiller ingen rolle.
+        - record: tbd:lavtrafikkdag
+          expr: |
+            vector(1) and on() (
+                (month() == 12 and day_of_month() >= 24)
+              or (month() == 1 and day_of_month() == 1)
+              or (month() == 5 and (day_of_month() == 1 or day_of_month() == 17))
+            )

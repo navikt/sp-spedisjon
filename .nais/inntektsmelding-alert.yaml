@@ -15,8 +15,20 @@ spec:
           # så hour() >= 7 and hour() < 14 dekker riktig lokalt tidsrom hele året uten DST-håndtering.
           # Starter en time senere enn sendt-soknad-alert fordi inntektsmeldinger har for lavt volum
           # i timen 06-07 UTC (5-persentil ~0.006/s mot terskel 0.01/s) og ga falske positiver.
+          # På lavtrafikkdager (tbd:lavtrafikkdag fra lavtrafikkdag-rule.yaml) kan det komme ned mot én i timen,
+          # så da varsler vi først når det ikke har kommet noen på en time.
           expr: |
-            sum(rate(message_counter_total{app="spedisjon-async", validated="ok", river="ArbeidsgiveropplysningerRiver"}[15m])) < 0.01
+            (
+              (
+                sum(rate(message_counter_total{app="spedisjon-async", validated="ok", river="ArbeidsgiveropplysningerRiver"}[15m])) < 0.01
+                unless on() tbd:lavtrafikkdag
+              )
+              or
+              (
+                sum(increase(message_counter_total{app="spedisjon-async", validated="ok", river="ArbeidsgiveropplysningerRiver"}[1h])) < 1
+                and on() tbd:lavtrafikkdag
+              )
+            )
             and hour() >= 7 and hour() < 14
             and day_of_week() >= 1 and day_of_week() <= 5
           # rate(...[15m]) fanger allerede opp at raten har vært under terskelen i 15 minutter,
